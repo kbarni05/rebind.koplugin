@@ -50,9 +50,15 @@ A Rebind a bekapcsolt szolgáltatókat sorrendben próbálja végig, és az els�
   - Beépített kéréskorlátozás (minimum 0,5 mp két kérés között) a tömeges frissítésekhez.
   - HTTP 429 esetén automatikus várakozás és újrapróbálás, hálózati vagy formátumhiba esetén biztonságos továbbugrás a következő szolgáltatóra.
 
+## Támogatott formátumok és beépített frissítő
+
+- **EPUB és KEPUB (`.epub`, `.kepub.epub`, `.kepub`):** a metaadatok és a borító közvetlenül a könyvfájlba íródnak.
+- **További KOReader formátumok (`.pdf`, `.mobi`, `.azw`, `.azw3`, `.fb2`, `.fb2.zip`, `.cbz`, `.cbr`, `.djvu`, `.rtf`, `.chm`, `.pdb`, `.xps`, `.html`, `.txt`):** a metaadatok a KOReader `.sdr` sidecar fájljába kerülnek, a könyvek pedig ugyanúgy átnevezhetők és mappákba rendezhetők.
+- **Beépített frissítés:** az **Eszközök (Tools) → Rebind → Check for updates** menüpont ellenőrzi a legújabb GitHub kiadást, letölti és ellenőrzi a `rebind.koplugin.zip` csomagot, majd telepíti az eszközön.
+
 ## Ismert korlátok
 
-- **Csak EPUB formátum:** A Rebind alapvetően EPUB fájlokat ír újra (ez a Rebind saját korlátja).
+- **Nem EPUB/KEPUB formátumok:** PDF, MOBI, AZW3, FB2, CBZ és hasonló fájloknál a Rebind a KOReader sidecar (`.sdr`) metaadatait frissíti, nem módosítja magát a bináris fájlt.
 - **Moly.hu végpont:** A szolgáltató a Moly.hu nyilvános `/api/calibre` JSON végpontját használja (amelyet a [calibre-molyhu](https://github.com/crash5/calibre-molyhu) bővítmény is használ). Ha a Moly.hu a jövőben megváltoztatja ezt a végpontot, a szolgáltatót frissíteni kell.
 - **Találati limit:** A Moly.hu végpont lekérdezésenként legfeljebb 5 művet ad vissza.
 - **Kiadások nyelve:** A Moly.hu API a nyelvet műszinten adja meg, nem külön-külön minden kiadáshoz.

@@ -32,7 +32,7 @@ T["the Tools menu offers rebinding several books between the current book and lo
     for _i, item in ipairs(items.rebind.sub_item_table) do
         texts[#texts + 1] = item.text
     end
-    a.eq(table.concat(texts, " | "), "Rebind current book | Rebind several books… | Lookup providers")
+    a.eq(table.concat(texts, " | "), "Rebind current book | Rebind several books… | Lookup providers | Check for updates")
 end
 
 T["_meta.lua declares no plugin name so koreader logs no deprecation warning"] = function(a)
@@ -240,22 +240,23 @@ T["a folder long-press opens that folder with every epub ticked"] = function(a)
     a.eq(opening.selection, nil)
 end
 
-T["a selection across folders opens as selected books with only the epubs"] = function(a)
+T["a selection across folders opens as selected books with only supported formats"] = function(a)
     local opening = opening_for({
         file_chooser = { path = "/books" },
         selected_files = {
             ["/books/a/One.epub"] = true,
-            ["/books/b/Two.epub"] = true,
+            ["/books/b/Two.kepub.epub"] = true,
             ["/books/b/Three.pdf"] = true,
+            ["/books/b/Cover.png"] = true,
         },
     })
-    a.eq(table.concat(opening.selection.files, " | "), "/books/a/One.epub | /books/b/Two.epub")
+    a.eq(table.concat(opening.selection.files, " | "), "/books/a/One.epub | /books/b/Three.pdf | /books/b/Two.kepub.epub")
     a.eq(opening.selection.folders, 2)
 end
 
-T["a selection inside one folder opens that folder with the selected epubs ticked"] = function(a)
+T["a selection inside one folder opens that folder with the selected supported books ticked"] = function(a)
     local opening = opening_for({
-        selected_files = { ["/books/a/One.epub"] = true, ["/books/a/Two.pdf"] = true },
+        selected_files = { ["/books/a/One.epub"] = true, ["/books/a/Two.png"] = true },
     })
     a.eq(opening.folder, "/books/a")
     a.eq(opening.selection, nil)

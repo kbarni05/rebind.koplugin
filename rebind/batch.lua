@@ -2,7 +2,7 @@ local _ = require("gettext")
 
 local Apply = require("rebind/apply")
 local Cover = require("rebind/cover")
-local Epub = require("rebind/epub")
+local Book = require("rebind/book")
 local Fields = require("rebind/fields")
 local Lookup = require("rebind/lookup")
 local Organize = require("rebind/organize")
@@ -190,7 +190,7 @@ function Batch.collect(folder, opts)
                 if opts.include_subfolders and not name:match("%.sdr$") then
                     walk(path, rel .. name .. "/")
                 end
-            elseif Epub.is_epub(name) then
+            elseif Book.is_supported(name) then
                 found[#found + 1] = { path = path, key = rel .. name }
             end
         end
@@ -209,7 +209,7 @@ end
 function Batch.selection(selected)
     local files, folders, seen = {}, 0, {}
     for path in pairs(selected or {}) do
-        if Epub.is_epub(path) then
+        if Book.is_supported(path) then
             files[#files + 1] = path
             local folder = Organize.dirname(path)
             if not seen[folder] then
@@ -281,7 +281,7 @@ local function default_sleep(seconds)
 end
 
 local function read_with_cover(file)
-    return Epub.read_metadata(file, { cover_image = true })
+    return Book.read_metadata(file, { cover_image = true })
 end
 
 function Batch.new(opts)

@@ -1,10 +1,10 @@
-local Epub = require("rebind/epub")
+local Book = require("rebind/book")
 local Organize = require("rebind/organize")
 
 local Apply = {}
 
 function Apply.run(file, changes, opts)
-    local rewrite = opts.rewrite or Epub.rewrite
+    local rewrite = opts.rewrite or Book.rewrite
     local relocate = opts.relocate or Organize.relocate
     local outcome = { ok = true, rewritten = false }
 

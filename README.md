@@ -115,7 +115,12 @@ Rebind rewrites the book, so it is careful about it:
 
 ### Formats
 
-EPUB.
+- **EPUB and KEPUB** (`.epub`, `.kepub.epub`, `.kepub`): metadata and cover are written directly into the book file.
+- **Other KOReader formats** (`.pdf`, `.mobi`, `.azw`, `.azw3`, `.fb2`, `.fb2.zip`, `.cbz`, `.cbr`, `.djvu`, `.rtf`, `.chm`, `.pdb`, `.xps`, `.html`, `.txt`): metadata is saved to KOReader's sidecar (`.sdr`) and files can still be renamed and sorted into your library.
+
+### Updates
+
+Use **Tools → Rebind → Check for updates** to check GitHub Releases for a newer version of this fork, download `rebind.koplugin.zip`, validate it, and install it on-device.
 
 ### Lookup providers
 

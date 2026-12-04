@@ -8,7 +8,11 @@ local DC_NS = "http://purl.org/dc/elements/1.1/"
 local Epub = {}
 
 function Epub.is_epub(path)
-    return type(path) == "string" and path:lower():match("%.epub$") ~= nil
+    if type(path) ~= "string" then
+        return false
+    end
+    local lower = path:lower()
+    return lower:match("%.epub$") ~= nil or lower:match("%.kepub$") ~= nil
 end
 
 local function is_element(node)

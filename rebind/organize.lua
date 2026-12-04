@@ -53,6 +53,13 @@ function Organize.dirname(path)
 end
 
 function Organize.extension(filename)
+    local lower = filename:lower()
+    if lower:match("%.kepub%.epub$") then
+        return filename:sub(-11)
+    end
+    if lower:match("%.fb2%.zip$") then
+        return filename:sub(-8)
+    end
     return filename:match("%.[^.]+$") or ""
 end
 

@@ -10,6 +10,7 @@ local assertions = require("tests/support/assert")
 local specs = {
     "tests/apply_spec",
     "tests/batch_spec",
+    "tests/book_spec",
     "tests/cover_spec",
     "tests/epub_spec",
     "tests/fields_spec",
@@ -28,6 +29,7 @@ local specs = {
     "tests/provider_settings_spec",
     "tests/providers_spec",
     "tests/translate_spec",
+    "tests/updater_spec",
 }
 
 local total, failed = 0, 0

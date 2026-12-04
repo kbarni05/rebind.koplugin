@@ -25,6 +25,7 @@ local ReviewList = require("rebind/ui/reviewlist")
 local SaveAs = require("rebind/ui/saveas")
 local Apply = require("rebind/apply")
 local Batch = require("rebind/batch")
+local Book = require("rebind/book")
 local Cover = require("rebind/cover")
 local Epub = require("rebind/epub")
 local Fields = require("rebind/fields")
@@ -36,6 +37,7 @@ local Organize = require("rebind/organize")
 local ProviderSettings = require("rebind/provider_settings")
 local Providers = require("rebind/providers")
 local Translate = require("rebind/translate")
+local Updater = require("rebind/updater")
 
 local WATCHDOG_CHECK_SECONDS = 15
 
@@ -382,19 +384,91 @@ function Rebind:addToMainMenu(menu_items)
                     self:showLookupProviders()
                 end,
             },
+            {
+                text = _("Check for updates"),
+                callback = function()
+                    self:checkForUpdates()
+                end,
+            },
         },
     }
 end
 
+function Rebind:pluginDir()
+    if type(self.path) == "string" and self.path ~= "" then
+        return self.path
+    end
+    return DataStorage:getFullDataDir() .. "/plugins/rebind.koplugin"
+end
+
+function Rebind:checkForUpdates()
+    NetworkMgr:runWhenOnline(function()
+        Trapper:wrap(function()
+            local busy = Logo.show_message(_("Checking for updates…"))
+            local http = Http.new{ version = self.version }
+            local ok, result, err = pcall(Updater.check, http, self.version or "0.0.0")
+            Logo.close_message(busy)
+            if not ok then
+                info(_("Update check failed:\n") .. first_line(result))
+                return
+            end
+            if not result then
+                info(_("Update check failed:\n") .. tostring(err))
+                return
+            end
+            if not result.update_available then
+                info(string.format(_("Rebind is up to date (v%s)."), result.current))
+                return
+            end
+            local body = string.format(_("Rebind v%s is available (current: v%s)."), result.latest, result.current)
+            if result.notes and result.notes ~= "" then
+                body = body .. "\n\n" .. Fields.preview_text(result.notes)
+            end
+            UIManager:show(ConfirmBox:new{
+                text = body,
+                ok_text = _("Update"),
+                cancel_text = _("Later"),
+                ok_callback = function()
+                    self:_installUpdate(result)
+                end,
+            })
+        end)
+    end)
+end
+
+function Rebind:_installUpdate(release)
+    NetworkMgr:runWhenOnline(function()
+        Trapper:wrap(function()
+            local busy = Logo.show_message(_("Downloading update…"))
+            local http = Http.new{ version = self.version }
+            local ok, installed, err = pcall(Updater.install, http, release.download_url, self:pluginDir())
+            Logo.close_message(busy)
+            if not ok then
+                info(_("Update failed:\n") .. first_line(installed))
+                return
+            end
+            if not installed then
+                info(_("Update failed:\n") .. tostring(err))
+                return
+            end
+            if UIManager.askForRestart then
+                UIManager:askForRestart(string.format(_("Rebind updated to v%s. Restart KOReader now?"), release.latest))
+            else
+                info(string.format(_("Rebind updated to v%s. Restart KOReader to use the new version."), release.latest))
+            end
+        end)
+    end)
+end
+
 function Rebind:onRebind(file)
-    if not Epub.is_epub(file) then
-        info(_("Rebind supports EPUB files only for now."))
+    if not Book.is_supported(file) then
+        info(_("Rebind does not support this file format."))
         return
     end
 
-    local current, err = Epub.read_metadata(file, { cover_image = true })
+    local current, err = Book.read_metadata(file, { cover_image = true })
     if not current then
-        info(_("Could not read EPUB metadata: ") .. tostring(err))
+        info(_("Could not read book metadata: ") .. tostring(err))
         return
     end
 
@@ -1437,7 +1511,7 @@ function Rebind:_write(file, changes, keep_backup, dest)
         return
     end
 
-    progress = InfoMessage:new{ text = _("Updating EPUB…") }
+    progress = InfoMessage:new{ text = Book.is_embedded(file) and _("Updating EPUB…") or _("Updating metadata…") }
     UIManager:show(progress)
     UIManager:scheduleIn(0.1, function()
         local outcome = Apply.run(file, changes, opts)

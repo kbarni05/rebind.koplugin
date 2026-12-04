@@ -107,16 +107,16 @@ local function assert_let_go(a, awake, flag)
     a.eq(awake.flag, flag)
 end
 
-T["only epubs are listed, in natural case-insensitive order"] = function(a)
+T["only supported books are listed, in natural case-insensitive order"] = function(a)
     local fs = fake_fs({
-        ["/lib"] = { ["Book 10.epub"] = true, ["book 2.epub"] = true, ["notes.pdf"] = true },
+        ["/lib"] = { ["Book 10.epub"] = true, ["book 2.epub"] = true, ["cover.png"] = true },
     })
     a.eq(joined(names_of(Batch.collect("/lib", { fs = fs }))), "book 2.epub | Book 10.epub")
 end
 
 T["subfolders are included at any depth, ordered by path"] = function(a)
     local fs = fake_fs({
-        ["/lib"] = { ["Book 10.epub"] = true, ["book 2.epub"] = true, ["notes.pdf"] = true, ["sci"] = true },
+        ["/lib"] = { ["Book 10.epub"] = true, ["book 2.epub"] = true, ["cover.png"] = true, ["sci"] = true },
         ["/lib/sci"] = { ["Dune.epub"] = true, ["deep"] = true },
         ["/lib/sci/deep"] = { ["Zed.epub"] = true },
     })
@@ -126,10 +126,10 @@ T["subfolders are included at any depth, ordered by path"] = function(a)
     )
 end
 
-T["a selection keeps only epubs, sorted by path, and counts the folders"] = function(a)
+T["a selection keeps only supported books, sorted by path, and counts the folders"] = function(a)
     local selection = Batch.selection({
         ["/lib/sci/Dune.epub"] = true,
-        ["/lib/a/notes.pdf"] = true,
+        ["/lib/a/cover.png"] = true,
         ["/lib/a/Book 10.epub"] = true,
         ["/lib/a/book 2.epub"] = true,
     })
@@ -137,8 +137,8 @@ T["a selection keeps only epubs, sorted by path, and counts the folders"] = func
     a.eq(selection.folders, 2)
 end
 
-T["a selection of no epubs is empty"] = function(a)
-    local selection = Batch.selection({ ["/lib/a/notes.pdf"] = true })
+T["a selection of no supported books is empty"] = function(a)
+    local selection = Batch.selection({ ["/lib/a/cover.png"] = true })
     a.eq(#selection.files, 0)
     a.eq(selection.folders, 0)
 end
