@@ -13,7 +13,9 @@
 
 A KOReader plugin that fixes a book's metadata on your device, using
 [Open Library](https://openlibrary.org), [Inventaire](https://inventaire.io),
-[Hardcover](https://hardcover.app) or values you type yourself.
+[Moly.hu](https://moly.hu), [Hardcover](https://hardcover.app) or values you type yourself.
+
+*Magyar leírás / Hungarian documentation: [README.hu.md](README.hu.md)*
 
 KOReader's own metadata editing only saves to its sidecar, so the changes stay in
 KOReader. Rebind writes them into the book file itself, so they go wherever the book
@@ -120,6 +122,9 @@ EPUB.
 - Hardcover, through the Hardcover plugin (optional, needs an account token).
 - Open Library, which needs no account.
 - Inventaire, which needs no account.
+- Moly.hu, optimized for Hungarian books, which needs no account (enable it under
+  Tools → Rebind → Lookup providers, and move it to the top if your library is
+  mostly Hungarian).
 
 Rebind tries the enabled providers in order: Hardcover, Open Library, then Inventaire,
 unless you change it. Each book's values come from one

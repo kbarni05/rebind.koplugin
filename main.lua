@@ -201,9 +201,11 @@ end
 
 function Rebind:providerEnv()
     local _available, Api = HardcoverProvider.available()
+    self._moly_cache = self._moly_cache or {}
     return {
         hardcover_api = Api,
         http = Http.new{ version = self.version },
+        moly_cache = self._moly_cache,
     }
 end
 

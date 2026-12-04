@@ -1,0 +1,62 @@
+[
+  {
+    "id": 378295,
+    "author": "Frank Herbert",
+    "title": "The Great Dune Trilogy",
+    "cover": [
+      "https://assets.moly.hu/system/covers/big/covers_503959.jpg"
+    ],
+    "description": "English omnibus edition.",
+    "isbn": [
+      "9780575070707"
+    ],
+    "tags": [
+      "angol nyelvű",
+      "sci-fi"
+    ],
+    "languages": [
+      "angol"
+    ],
+    "pubdate": [
+      2018
+    ],
+    "publisher": [
+      [
+        "Orion"
+      ]
+    ],
+    "series": "Dune",
+    "series_index": 1
+  },
+  {
+    "id": 11006,
+    "author": "Frank Herbert",
+    "title": "A Dűne",
+    "cover": [
+      "https://assets.moly.hu/system/covers/big/covers_11006.jpg"
+    ],
+    "description": "Az Arrakis sivatagbolygó története.",
+    "isbn": [
+      "9789634069874"
+    ],
+    "tags": [
+      "klasszikus",
+      "magyar nyelvű",
+      "sci-fi",
+      "sorozat része"
+    ],
+    "languages": [
+      "magyar"
+    ],
+    "pubdate": [
+      2020
+    ],
+    "publisher": [
+      [
+        "GABO"
+      ]
+    ],
+    "series": "A Dűne",
+    "series_index": 1
+  }
+]

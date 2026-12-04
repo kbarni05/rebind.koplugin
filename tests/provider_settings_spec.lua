@@ -25,12 +25,15 @@ end
 
 T["enabled providers come first in the stored order, then the disabled ones"] = function(a)
     local rows = ProviderSettings.rows({ "openlibrary" }, { hardcover_api = {}, http = {} })
-    a.eq(row_ids(rows), "openlibrary,hardcover,inventaire")
+    a.eq(row_ids(rows), "openlibrary,hardcover,inventaire,moly")
     a.eq(rows[1].enabled, true)
     a.eq(rows[2].enabled, false)
     a.eq(rows[3].enabled, false)
     a.eq(rows[3].name, "Inventaire")
     a.eq(rows[3].can_enable, true)
+    a.eq(rows[4].enabled, false)
+    a.eq(rows[4].name, "Moly.hu")
+    a.eq(rows[4].can_enable, true)
 end
 
 T["a provider that is not set up cannot be enabled and says why"] = function(a)
@@ -79,6 +82,15 @@ T["reordering never adds or drops an enabled provider"] = function(a)
     a.eq(table.concat(ids, ","), "openlibrary,hardcover")
     local only = ProviderSettings.reorder({ "openlibrary" }, { "hardcover", "openlibrary" })
     a.eq(table.concat(only, ","), "openlibrary")
+end
+
+T["moly can be enabled and moved to the front of the chain"] = function(a)
+    local env = { hardcover_api = {}, http = {} }
+    local enabled = ProviderSettings.set_enabled({ "openlibrary", "inventaire" }, "moly", true, env)
+    a.eq(table.concat(enabled, ","), "openlibrary,inventaire,moly")
+    local reordered = ProviderSettings.reorder(enabled, { "moly", "openlibrary", "inventaire" })
+    a.eq(table.concat(reordered, ","), "moly,openlibrary,inventaire")
+    a.eq(Providers.build(reordered, env)[1].id, "moly")
 end
 
 return T

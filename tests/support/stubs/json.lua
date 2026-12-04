@@ -65,10 +65,12 @@ local function parse_array(s, i)
     if s:sub(i, i) == "]" then
         return arr, i + 1
     end
+    local idx = 0
     while true do
         local v
         v, i = parse_value(s, i)
-        arr[#arr + 1] = v
+        idx = idx + 1
+        arr[idx] = v
         i = skip(s, i)
         local c = s:sub(i, i)
         if c == "]" then

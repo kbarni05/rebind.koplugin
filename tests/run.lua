@@ -20,6 +20,7 @@ local specs = {
     "tests/labels_spec",
     "tests/logo_spec",
     "tests/lookup_spec",
+    "tests/moly_spec",
     "tests/openlibrary_spec",
     "tests/organize_spec",
     "tests/picker_state_spec",

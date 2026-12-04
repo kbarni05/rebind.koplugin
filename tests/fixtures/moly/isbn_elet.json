@@ -1,0 +1,29 @@
+[
+  {
+    "id": 401908,
+    "author": "Karl Ove Knausgård",
+    "title": "Élet",
+    "cover": "https://assets.moly.hu/system/covers/big/covers_536762.jpg",
+    "description": "A tizennyolc éves Karl Ove Knausgård az érettségi után egy északnorvég halászfaluban kezd önálló életet.\r\n\r\nA Harcom sorozat negyedik része.",
+    "isbn": "9789631438413",
+    "rating": 4.59825,
+    "tags": [
+      "autofikció",
+      "ekönyv",
+      "kortárs",
+      "magyar nyelvű",
+      "norvég szerző",
+      "regény",
+      "sorozat része"
+    ],
+    "languages": [
+      "magyar"
+    ],
+    "pubdate": "2019-04-23",
+    "publisher": [
+      "Magvető"
+    ],
+    "series": "Harcom",
+    "series_index": 4
+  }
+]

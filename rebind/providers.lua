@@ -1,6 +1,7 @@
 local HardcoverProvider = require("rebind/providers/hardcover")
 local OpenLibraryProvider = require("rebind/providers/openlibrary")
 local InventaireProvider = require("rebind/providers/inventaire")
+local MolyProvider = require("rebind/providers/moly")
 
 local Providers = {}
 
@@ -14,9 +15,12 @@ local REGISTRY = {
     inventaire = function(env)
         return InventaireProvider.new(env.http)
     end,
+    moly = function(env)
+        return MolyProvider.new(env.http, { cache = env.moly_cache })
+    end,
 }
 
-Providers.KNOWN_IDS = { "hardcover", "openlibrary", "inventaire" }
+Providers.KNOWN_IDS = { "hardcover", "openlibrary", "inventaire", "moly" }
 Providers.DEFAULT_IDS = { "hardcover", "openlibrary", "inventaire" }
 
 local function build_one(id, env)

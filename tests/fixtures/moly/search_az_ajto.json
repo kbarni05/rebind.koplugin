@@ -1,0 +1,80 @@
+[
+  {
+    "id": 351650,
+    "author": "Verrasztó Gábor",
+    "title": "Az ajtó mögött",
+    "cover": [
+      "https://assets.moly.hu/system/covers/big/covers_469255.jpg"
+    ],
+    "description": "Helytörténeti elbeszélések.",
+    "isbn": [
+      "9789632637501"
+    ],
+    "rating": 4.07,
+    "tags": [
+      "elbeszélés",
+      "helytörténet",
+      "magyar nyelvű"
+    ],
+    "languages": [
+      "magyar"
+    ],
+    "pubdate": [
+      2017
+    ],
+    "publisher": [
+      [
+        "Napkút"
+      ]
+    ],
+    "series": null,
+    "series_index": null
+  },
+  {
+    "id": 13145,
+    "author": "Szabó Magda",
+    "title": "Az ajtó",
+    "cover": [
+      null,
+      "https://assets.moly.hu/system/covers/big/covers_43248.jpg",
+      "https://assets.moly.hu/system/covers/big/covers_712345.jpg"
+    ],
+    "description": "Az írónő és házvezetőnője, Emerenc különös kapcsolata.",
+    "isbn": [
+      "",
+      "9631411540",
+      "9789635041237"
+    ],
+    "rating": 4.61455,
+    "tags": [
+      "20. század",
+      "Budapest",
+      "ekönyv",
+      "lélektani regény",
+      "magyar nyelvű",
+      "regény"
+    ],
+    "languages": [
+      "magyar"
+    ],
+    "pubdate": [
+      2004,
+      1987,
+      "2022-05-10"
+    ],
+    "publisher": [
+      [
+        "Titis"
+      ],
+      [
+        "Magvető"
+      ],
+      [
+        "Jaffa",
+        "Magvető"
+      ]
+    ],
+    "series": null,
+    "series_index": null
+  }
+]
